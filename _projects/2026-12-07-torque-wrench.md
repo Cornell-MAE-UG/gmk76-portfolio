@@ -4,7 +4,7 @@ description: Design of a 3/8 in drive, 600 in-lbf indicating torque wrench
 technology used: [Ansys, Autodesk Fusion, Granta, Spyder]
 image: /assets/images/torque_wrench_cover.png
 ---
-
+ 
 <!--
 HOW TO USE THIS TEMPLATE
 - Match the front matter above to the format in the example project page (some templates want only the file name in "image:").
