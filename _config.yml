@@ -13,7 +13,7 @@ title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
 name                     : Grace Krotine
 description              : Grace Krotine - Projects and CV 
-baseurl                  : "fa25-portfolio-gmk76" # Set this to your repo name 
+baseurl                  : "gmk76-portfolio" # Set this to your repo name 
 
 # Theme and Style
 theme: jekyll-theme-minimal
