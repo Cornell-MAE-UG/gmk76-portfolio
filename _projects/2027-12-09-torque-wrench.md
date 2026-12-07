@@ -1,3 +1,4 @@
+---
 layout: project
 title: Torque Wrench Design
 description: Final Design Project
@@ -7,4 +8,5 @@ technologies:
   - Granta
   - Spyder
 featured: true   # change to true to always show this project on your home page
-image: 
+image: /assets/images/torque_wrench_cover.png
+---
