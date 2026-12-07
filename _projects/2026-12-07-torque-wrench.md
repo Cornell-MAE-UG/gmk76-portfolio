@@ -1,6 +1,7 @@
 ---
 title: Torque Wrench Design
-description: Design of a 3/8 in drive, 600 in-lbf indicating torque wrench using hand calculations, materials selection, CAD and FEM (MAE 3270, Fall 2026)
+description: Design of a 3/8 in drive, 600 in-lbf indicating torque wrench
+technology used: [Ansys, Autodesk Fusion, Granta, Spyder]
 image: /assets/images/torque_wrench_cover.png
 ---
 
@@ -13,8 +14,7 @@ HOW TO USE THIS TEMPLATE
 -->
 
 ## Overview
-
-TODO: 2–3 sentences. What you designed (non-ratcheting 3/8 in drive indicating torque wrench rated for 600 in-lbf), the goal (at least 1 in of deflection at rated torque), the constraints (safety factors of 2 for strength, 2 for crack growth, 1.5 for fatigue), and the tools you used (Python hand calcs, Granta, Fusion, Ansys). Note who you worked with, if anyone.
+I designed a non-ratcheting 3/8 in drive indicating torque wrench rated for 600 in-lbf. The goal was to achieve at least 1 in of deflection at the rated torque, within the constaints of safety factors of 2 for strength and crack growth and 1.5 for fatigue. I used Python for hand calculations, Granta for material selection, Autodesk Fusion for CAD, and ANSYS to perform finite element analysis. I did not work with anyone.
 
 **Design requirements**
 
@@ -33,8 +33,13 @@ TODO: 2–3 sentences. What you designed (non-ratcheting 3/8 in drive indicating
 
 The handle was modeled as a cantilever beam clamped at the drive, with the load applied at L = 16 in.
 
-TODO: One or two sentences on the equations used (σ = Mc/I, δ = PL³/3EI, K = 1.12σ√(πa)).
+To find the maximum bending stress, σ = Mc/I was used, where M is the bending moment due to the applied load, c is the half-distance from the neutral axis to the top of the height, and I is the beam's moment of inertia.
 
+To find the deflection, δ = PL³/3EI was used, where P is the applied load, L is the length of the wrench from the drive's center to the end of the handle, and E is the material's Young's modulus. 
+
+To find the fracture toughness, K = 1.12σ√(πa) was used where K is the fracture toughness and a is the crack length.
+
+The calculations of the baseline model were done in Python, the output of which is shown below.
 ```
 Material: M42 Steel   L = 16.0 in, h = 0.45 in, b = 0.5 in
 
@@ -61,13 +66,13 @@ Full script: [torque_wrench__baseline.py]({{ "/assets/code/torque_wrench__baseli
 
 ### 1.2 FEM Results
 
-<img src="{{ '/assets/images/baseline_deformation.png' | relative_url }}" width="700" />
+<img src="{{ '/assets/images/baseline_deflection.png' | relative_url }}" width="700" />
 
-*Figure 1: Baseline directional deformation (X). TODO: check file name.*
+*Figure 1: Baseline directional deformation (X).*
 
 <img src="{{ '/assets/images/baseline_normal_stress.png' | relative_url }}" width="700" />
 
-*Figure 2: Baseline normal stress (Z). TODO: check file name.*
+*Figure 2: Baseline normal stress (Z).*
 
 | Quantity | Hand calculation | FEM | Difference |
 |---|---|---|---|
@@ -78,11 +83,13 @@ Full script: [torque_wrench__baseline.py]({{ "/assets/code/torque_wrench__baseli
 
 **1. How do the FEM and hand-calculated maximum normal stresses compare? If they differ significantly, why?**
 
-TODO: your answer.
+The hand calculations give a normal stress of 35.6 ksi, while the FEM gives a maximum normal stress of 96.2 ksi. This is a very large difference, and it is due to stress concentrations at the corners of the drive shaft; contours show that the maximum normal stress occurs at the connecting corner between the drive and handle. When normal stress was analyzed over a path along the body of the handle however, the maximum stress was determined to be 33.9 ksi right below the drive, which is agreeable with the hand calculation.
 
 **2. How do the FEM and hand-calculated displacements compare? If they differ, why?**
 
-TODO: your answer.
+The hand calculations give a deflection of 0.421 in while the FEM gives a deflection of 0.467 in. The FEM is about 11% higher. This is because the support is different in Ansys than in the hand-calculation. The hand calc treats the handle as a cantilever that is perfectly clamped where it meets the drive; there is no movement and no rotation at the handle-drive connection. In the FEM, only the top 0.4 in of the drive is fixed. The rest of the drive, and the region where the drive joins the handle, can still bend and twist a little. A small rotation at the handle root gets multiplied by the 16 in lever arm, so even a tiny bit of flexibility there adds noticeably to the tip deflection.
+
+Furthermore, Ansys solves the full 3D elasticity equations, while beam theory assumes plane sections stay plane, ignores shear deformation, and treats the bar as a line. These effects are small in my torque wrench since it is a long, slender beam, however it adds a bit of flexibility that is not accounted for in hand-calculations.
 
 ---
 
@@ -90,17 +97,32 @@ TODO: your answer.
 
 ### 2.1 Material Selection
 
-TODO: Explain your approach: the material indices σ<sub>f</sub>/E (deflection) and K<sub>IC</sub>/E (fracture), which families you excluded and why, and the limits you set on price, corrosion and recyclability.
+### 2.1 Material Selection
 
-<img src="{{ '/assets/images/granta_strength_chart.png' | relative_url }}" width="600" />
+The baseline M42 steel design failed two requirements: the deflection was only 0.421 in, and the crack-growth safety factor was 1.06. Combining the beam equations for stress and deflection shows that, at a given allowable stress, the load-point deflection is
 
-*Figure 3: Granta chart of yield strength vs. Young's modulus with a selection line of slope 1. TODO: check file name.*
+δ = (2/3)(σ/E)(L²/h)
 
-<img src="{{ '/assets/images/granta_toughness_chart.png' | relative_url }}" width="600" />
+so the largest possible deflection depends on the material only through the ratio of allowable stress to stiffness. This gives two material indices to maximize: **σ<sub>f</sub>/E** for deflection with strength and fatigue, and **K<sub>IC</sub>/E** for deflection with crack growth.
 
-*Figure 4: Granta chart of fracture toughness vs. Young's modulus. TODO: check file name.*
+Using Granta, I made two charts: yield strength vs. Young's modulus, and fracture toughness vs. Young's modulus. On each, I used a selection line of slope 1 to keep materials with high σ/E and K<sub>IC</sub>/E. I limited the search to metals and alloys, and excluded families that are not practical for a hand tool:
 
-TODO: Short comparison of your shortlisted candidates and why you chose Ti-6Al-4V (annealed). A small table works well here.
+I then added limits requiring recyclability and acceptable or excellent fresh-water corrosion resistance, and a maximum price of  $___/lb.
+
+From the materials that passed every stage, I chose six to represent the main trade-offs:
+
+| Candidate | Why it was considered |
+|---|---|
+| Aluminum 7475-T7351 | Light and inexpensive |
+| Low alloy steel 40CrMoV13-9 (Q&T) | Conventional, low-cost steel |
+| Maraging steel 250 | High-performance steel benchmark |
+| Ti-6Al-4V (annealed) | The most common, widely available titanium alloy |
+| Ti-6Al-4V ELI (annealed) | Higher-toughness version of Ti-6Al-4V |
+| Ti-10V-2Fe-3Al (STA) | Higher-strength near-beta titanium |
+
+I chose Ti-6Al-4V (annealed). Its high strength and fracture toughness combined with a low modulus (17.3 Msi) let the design exceed 1 in of deflection while meeting every safety factor at practical dimensions. With this material, fatigue became the controlling requirement (safety factor 1.61) instead of crack growth (4.83). It is the most widely available titanium alloy, so it is easier and cheaper to buy as bar stock than the more specialized grades. It is recyclable, has excellent fresh-water corrosion resistance, and its low density (0.161 lb/in³) makes the wrench 60% lighter than the baseline. Even at $10.80/lb, the material cost ($4.38) is lower than the baseline's ($6.26).
+
+The main drawback is machinability. Granta lists a machining speed of only 38.2 sfm, so manufacturing would take longer and cost more than with steel or aluminum. Granta also notes that Ti-6Al-4V is susceptible to stress corrosion cracking in certain environments. Because a torque wrench is loaded only briefly rather than held under sustained stress, and is used in ordinary shop conditions, I thought this was a minor concern.
 
 **Ti-6Al-4V (annealed) properties used**
 
@@ -115,8 +137,6 @@ TODO: Short comparison of your shortlisted candidates and why you chose Ti-6Al-4
 | Price | $10.80/lb |
 
 ### 2.2 Hand Calculations
-
-TODO: One or two sentences on how you iterated the dimensions (which requirement controlled, and how you chose L, h and b).
 
 ```
 Material: Ti-6Al-4V   L = 16.0 in, h = 0.45 in, b = 0.35 in
