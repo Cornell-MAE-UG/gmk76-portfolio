@@ -55,7 +55,7 @@ safety factor for fatigue = 4.22
 
 Environmental and economic factors
 weight = 1.04 lb
-material cost = 6.26
+material cost = $6.26
 Recyclable, yes
 Resistance to fresh water corrosion, acceptable
 machinability rating, average
@@ -144,7 +144,7 @@ safety factor for fatigue = 1.61
 
 Environmental and economic factors
 weight = 0.41 lb
-material cost = 4.38
+material cost = $4.38
 Recyclable, yes
 Resistance to fresh water corrosion, excellent
 machinability rating, poor
