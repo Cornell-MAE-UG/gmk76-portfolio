@@ -66,13 +66,17 @@ Full script: [torque_wrench__baseline.py]({{ "/assets/code/torque_wrench_baselin
 
 ### 1.2 FEM Results
 
-<img src="{{ '/assets/images/baseline_deflection.png' | relative_url }}" width="700" />
+<img src="{{ '/assets/images/baseline_deflection_totall.png' | relative_url }}" width="700" />
 
 *Figure 1: Baseline directional deformation (X).*
 
-<img src="{{ '/assets/images/baseline_normal_stress_body.png' | relative_url }}" width="700" />
+<img src="{{ '/assets/images/baseline.png' | relative_url }}" width="700" />
 
 *Figure 2: Baseline normal stress (Z).*
+
+<img src="{{ '/assets/images/baseline_normal_stress_body.png' | relative_url }}" width="700" />
+
+*Figure 3: Baseline normal stress along the handle(Z).*
 
 | Quantity | Hand calculation | FEM | Difference |
 |---|---|---|---|
