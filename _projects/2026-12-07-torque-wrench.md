@@ -70,7 +70,7 @@ Full script: [torque_wrench__baseline.py]({{ "/assets/code/torque_wrench_baselin
 
 *Figure 1: Baseline directional deformation (X).*
 
-<img src="{{ '/assets/images/baseline_normal_stress.png' | relative_url }}" width="700" />
+<img src="{{ '/assets/images/baseline_normal_stress_body.png' | relative_url }}" width="700" />
 
 *Figure 2: Baseline normal stress (Z).*
 
@@ -97,8 +97,6 @@ Furthermore, Ansys solves the full 3D elasticity equations, while beam theory as
 
 ### 2.1 Material Selection
 
-### 2.1 Material Selection
-
 The baseline M42 steel design failed two requirements: the deflection was only 0.421 in, and the crack-growth safety factor was 1.06. Combining the beam equations for stress and deflection shows that, at a given allowable stress, the load-point deflection is
 
 δ = (2/3)(σ/E)(L²/h)
@@ -107,22 +105,13 @@ so the largest possible deflection depends on the material only through the rati
 
 Using Granta, I made two charts: yield strength vs. Young's modulus, and fracture toughness vs. Young's modulus. On each, I used a selection line of slope 1 to keep materials with high σ/E and K<sub>IC</sub>/E. I limited the search to metals and alloys, and excluded families that are not practical for a hand tool:
 
-I then added limits requiring recyclability and acceptable or excellent fresh-water corrosion resistance, and a maximum price of  $___/lb.
+I then added limits requiring recyclability and acceptable or excellent fresh-water corrosion resistance, and a maximum price of  $12/lb.
 
-From the materials that passed every stage, I chose six to represent the main trade-offs:
+From the materials that passed every stage, I chose six to represent the main trade-offs: Aluminum 7475-T7351, Low alloy steel 40CrMoV13-9 (Q&T), Maraging steel 250, Ti-6Al-4V (annealed), Ti-6Al-4V ELI (annealed), and Ti-10V-2Fe-3Al (STA).
 
-| Candidate | Why it was considered |
-|---|---|
-| Aluminum 7475-T7351 | Light and inexpensive |
-| Low alloy steel 40CrMoV13-9 (Q&T) | Conventional, low-cost steel |
-| Maraging steel 250 | High-performance steel benchmark |
-| Ti-6Al-4V (annealed) | The most common, widely available titanium alloy |
-| Ti-6Al-4V ELI (annealed) | Higher-toughness version of Ti-6Al-4V |
-| Ti-10V-2Fe-3Al (STA) | Higher-strength near-beta titanium |
+I chose Ti-6Al-4V (annealed). Its high strength and fracture toughness combined with a low modulus (17.3 Msi) let the design exceed 1 in of deflection while meeting every safety factor at practical dimensions. With this material, fatigue became the controlling requirement (safety factor 1.61) instead of crack growth (4.83). It is the most widely available titanium alloy, so it is easier and cheaper to buy than the more specialized grades. It is recyclable, has excellent fresh-water corrosion resistance, and its low density (0.161 lb/in³) makes the wrench 60% lighter than the baseline. Even at $10.80/lb, the material cost ($4.38) is lower than the baseline's ($6.26).
 
-I chose Ti-6Al-4V (annealed). Its high strength and fracture toughness combined with a low modulus (17.3 Msi) let the design exceed 1 in of deflection while meeting every safety factor at practical dimensions. With this material, fatigue became the controlling requirement (safety factor 1.61) instead of crack growth (4.83). It is the most widely available titanium alloy, so it is easier and cheaper to buy as bar stock than the more specialized grades. It is recyclable, has excellent fresh-water corrosion resistance, and its low density (0.161 lb/in³) makes the wrench 60% lighter than the baseline. Even at $10.80/lb, the material cost ($4.38) is lower than the baseline's ($6.26).
-
-The main drawback is machinability. Granta lists a machining speed of only 38.2 sfm, so manufacturing would take longer and cost more than with steel or aluminum. Granta also notes that Ti-6Al-4V is susceptible to stress corrosion cracking in certain environments. Because a torque wrench is loaded only briefly rather than held under sustained stress, and is used in ordinary shop conditions, I thought this was a minor concern.
+The main drawback is machinability. Granta lists a machining speed of only 38.2 sfm, so manufacturing would take longer and cost more than with steel or aluminum. Granta also notes that Ti-6Al-4V is susceptible to stress corrosion cracking in certain environments. Because a torque wrench is loaded only briefly rather than held under sustained stress and is probably used in ordinary chemical environments, I thought this was a minor concern.
 
 **Ti-6Al-4V (annealed) properties used**
 
@@ -160,7 +149,7 @@ machinability rating, poor
 sensitivity = 1.86e-03 in/(in-lbf)
 ```
 
-Full script: [torque_wrench_handcalcs.py]({{ "/assets/code/torque_wrench_handcalcs.py" | relative_url }})
+Full script: [torque_wrench_handcalcs.py]({{ "/assets/code/torque_wrench_design_handcalcs_FINAL.pdf" | relative_url }})
 
 ### 2.3 CAD Model
 
@@ -176,7 +165,7 @@ Downloads: [drawing (PDF)]({{ "/assets/cad/Torque_Wrench_Final_Drawing.pdf" | re
 
 ### 2.4 FEM Setup: Loads and Boundary Conditions
 
-<img src="{{ '/assets/images/load__BCs.png' | relative_url }}" width="700" />
+<img src="{{ '/assets/images/load_&_BCs.png' | relative_url }}" width="700" />
 
 *Figure 7: Loads and boundary conditions. (A) Zero displacement in X, Y and Z on the top 0.4 in of the drive. (B) 37.5 lbf force in X on the end face of the handle, giving 600 in-lbf at L = 16 in.*
 
@@ -188,7 +177,7 @@ TODO: One or two sentences on the mesh (tetrahedral, quadratic elements, element
 
 *Figure 8: Directional deformation in X. The load-point deflection is 1.19 in.*
 
-<img src="{{ '/assets/images/normal_stress_REAL_1.png' | relative_url }}" width="700" />
+<img src="{{ '/assets/images/normal_stress_REAL.png' | relative_url }}" width="700" />
 
 *Figure 9: Normal stress along the handle (Z).*
 
