@@ -70,13 +70,13 @@ Full script: [torque_wrench__baseline.py]({{ "/assets/code/torque_wrench_baselin
 
 *Figure 1: Baseline directional deformation (X).*
 
-<img src="{{ '/assets/images/baseline.png' | relative_url }}" width="700" />
+<img src="{{ '/assets/images/baseline_normal.png' | relative_url }}" width="700" />
 
 *Figure 2: Baseline normal stress (Z).*
 
 <img src="{{ '/assets/images/baseline_normal_stress_body.png' | relative_url }}" width="700" />
 
-*Figure 3: Baseline normal stress along the handle(Z).*
+*Figure 3: Baseline normal stress along the handle (Z).*
 
 | Quantity | Hand calculation | FEM | Difference |
 |---|---|---|---|
@@ -171,8 +171,6 @@ Downloads: [drawing (PDF)]({{ "/assets/cad/Torque_Wrench_Final_Drawing.pdf" | re
 
 *Figure 7: Loads and boundary conditions. (A) Zero displacement in X, Y and Z on the top 0.4 in of the drive. (B) 37.5 lbf force in X on the end face of the handle, giving 600 in-lbf at L = 16 in.*
 
-TODO: One or two sentences on the mesh (tetrahedral, quadratic elements, element size, number of nodes and elements) and that Multizone was not used.
-
 ### 2.5 FEM Results
 
 <img src="{{ '/assets/images/directional_def_x_updated.png' | relative_url }}" width="700" />
@@ -229,16 +227,16 @@ The main drawback is machinability. Granta lists a machining speed of only 38.2 
 
 **1. What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?**
 
-TODO: your answer.
+I would consider environmental factors in my manufacturing. Some materials use processing methods that are harmful to the environment or cost a lot of energy. Thus, I would look into how sustainable the production is of my design for the environment. I would also look into how much it would cost to actually manufacture my design. I know the raw material cost, but factors like infrastructure and machinability would need to be examined to get a full economic picture of the design. Furthermore, I would make sure the material does not easily discolor or oxidize so it maintains and aesthetic value. Also, I would see if my material could be coated for aesthetic purposes and still maintain the required parameters.
 
 **2. What additional information, knowledge and skills would you need to acquire to fully design, cost and manufacture such a torque wrench?**
 
-TODO: your answer.
+I would need to know the cost of fully manufacturing the torque wrench, including processing, post processing, and packaging costs. I would also need to know more about how a torque wrench  tightens or loosens something so the drive could be designed to actually tighten or loosen a part. I would also need more knowledge about reducing stress concentrations on my design through methods such as fileting. Additionally, I would need knowledge about the safety standards that apply to hand tools. Finally, I would need skills in marketing, quality control, and pricing that I do not have yet.
 
 **3. Beyond Google searching and AI queries, and if your job depended on it, how would you go about acquiring the requisite knowledge and skills, and where might you find the information you need?**
 
-TODO: your answer.
+I would reach out to manufacturers of Ti-6Al-4V to see what contacts they have about using the material in designs. I would also buy example torque wrenches to study how they physically work. For technical knowledge, I would use the ASME and ISO standards for more information on hand tools and machining.
 
 **4. As you consider the above questions, why do you think lifelong learning is essential for engineers? How do you see yourself approaching continuous learning throughout your career?**
 
-TODO: your answer.
+I think that lifelong learning is essential because engineers are always trying to push the boundaries of technology and innovation. This means entering new spheres that society or the engineers themselves have not had experience in. Thus, to find more about new projects, engineers constantly are learning about new approaches, methods, materials, and applications. For instance, with the development of AI, engineers have had to learn how to apply it to their careers and use it effectively. Society is always progressing, and it is essential for engineers to continue learning so they can progress as well.
