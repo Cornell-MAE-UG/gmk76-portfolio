@@ -163,8 +163,6 @@ Full script: [torque_wrench_handcalcs.py]({{ "/assets/code/torque_wrench_design_
 
 *Figure 6: Dimensioned drawing of the final design.*
 
-Downloads: [drawing (PDF)]({{ "/assets/cad/Torque_Wrench_Final_Drawing.pdf" | relative_url }}).
-
 ### 2.4 FEM Setup: Loads and Boundary Conditions
 
 <img src="{{ '/assets/images/load_&_BCs.png' | relative_url }}" width="700" />
