@@ -105,7 +105,7 @@ The baseline M42 steel design failed two requirements: the deflection was only 0
 
 δ = (2/3)(σ/E)(L²/h)
 
-so the largest possible deflection depends on the material only through the ratio of allowable stress to stiffness. This gives two material indices to maximize: **σ<sub>f</sub>/E** for deflection with strength and fatigue, and **K<sub>IC</sub>/E** for deflection with crack growth.
+so the largest possible deflection depends on the material only through the ratio of allowable stress to stiffness. This gives two material indices to maximize: σ<sub>f</sub>/E for deflection with strength and fatigue, and K<sub>IC</sub>/E for deflection with crack growth.
 
 Using Granta, I made two charts: yield strength vs. Young's modulus, and fracture toughness vs. Young's modulus. On each, I used a selection line of slope 1 to keep materials with high σ/E and K<sub>IC</sub>/E. I limited the search to metals and alloys, and excluded families that are not practical for a hand tool:
 
@@ -157,13 +157,13 @@ Full script: [torque_wrench_handcalcs.py]({{ "/assets/code/torque_wrench_design_
 
 <img src="{{ '/assets/images/cad_3d.png' | relative_url }}" width="600" />
 
-*Figure 5: 3D model of the final design. TODO: check file name.*
+*Figure 5: 3D model of the final design.*
 
 <img src="{{ '/assets/images/cad_drawing.png' | relative_url }}" width="700" />
 
-*Figure 6: Dimensioned drawing of the final design. TODO: check file name.*
+*Figure 6: Dimensioned drawing of the final design.*
 
-Downloads: [drawing (PDF)]({{ "/assets/cad/Torque_Wrench_Final_Drawing.pdf" | relative_url }}) · TODO: add links to your STEP and STL files.
+Downloads: [drawing (PDF)]({{ "/assets/cad/Torque_Wrench_Final_Drawing.pdf" | relative_url }}).
 
 ### 2.4 FEM Setup: Loads and Boundary Conditions
 
