@@ -191,7 +191,7 @@ TODO: One or two sentences on the mesh (tetrahedral, quadratic elements, element
 
 *Figure 11: Normal stress (Z) along an edge of the handle. The stress peaks near the drive and falls almost linearly to zero at the load point.*
 
-<img src="{{ '/assets/images/von_mises_plot.png' | relative_url }}" width="700" />
+<img src="{{ '/assets/images/von_mises.png' | relative_url }}" width="700" />
 
 *Figure 12: Von Mises stress. The peak is at the drive–handle corner.*
 
