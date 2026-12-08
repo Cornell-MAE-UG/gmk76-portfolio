@@ -109,9 +109,7 @@ I then added limits requiring recyclability and acceptable or excellent fresh-wa
 
 From the materials that passed every stage, I chose six to represent the main trade-offs: Aluminum 7475-T7351, Low alloy steel 40CrMoV13-9 (Q&T), Maraging steel 250, Ti-6Al-4V (annealed), Ti-6Al-4V ELI (annealed), and Ti-10V-2Fe-3Al (STA).
 
-I chose Ti-6Al-4V (annealed). Its high strength and fracture toughness combined with a low modulus (17.3 Msi) let the design exceed 1 in of deflection while meeting every safety factor at practical dimensions. With this material, fatigue became the controlling requirement (safety factor 1.61) instead of crack growth (4.83). It is the most widely available titanium alloy, so it is easier and cheaper to buy than the more specialized grades. It is recyclable, has excellent fresh-water corrosion resistance, and its low density (0.161 lb/in³) makes the wrench 60% lighter than the baseline. Even at $10.80/lb, the material cost ($4.38) is lower than the baseline's ($6.26).
-
-The main drawback is machinability. Granta lists a machining speed of only 38.2 sfm, so manufacturing would take longer and cost more than with steel or aluminum. Granta also notes that Ti-6Al-4V is susceptible to stress corrosion cracking in certain environments. Because a torque wrench is loaded only briefly rather than held under sustained stress and is probably used in ordinary chemical environments, I thought this was a minor concern.
+I chose Ti-6Al-4V (annealed). Its high strength and fracture toughness combined with a low modulus (17.3 Msi) let the design exceed 1 in of deflection while meeting every safety factor at practical dimensions. With this material, fatigue became the controlling requirement (safety factor 1.61) instead of crack growth (4.83). It is the most widely available titanium alloy, so it is easier and cheaper to buy than the more specialized grades. 
 
 **Ti-6Al-4V (annealed) properties used**
 
@@ -181,7 +179,7 @@ TODO: One or two sentences on the mesh (tetrahedral, quadratic elements, element
 
 *Figure 9: Normal stress along the handle (Z).*
 
-<img src="{{ '/assets/images/normal_stress_REAL_max_min_2.png' | relative_url }}" width="700" />
+<img src="{{ '/assets/images/normal_stress_REAL_max_min.png' | relative_url }}" width="700" />
 
 *Figure 10: Close-up of the drive–handle corner, where the peak tension (+98.0 ksi) and compression (−98.4 ksi) occur.*
 
@@ -189,7 +187,7 @@ TODO: One or two sentences on the mesh (tetrahedral, quadratic elements, element
 
 *Figure 11: Normal stress (Z) along an edge of the handle. The stress peaks near the drive and falls almost linearly to zero at the load point.*
 
-<img src="{{ '/assets/images/von_mises_plot_1.png' | relative_url }}" width="700" />
+<img src="{{ '/assets/images/von_mises_plot.png' | relative_url }}" width="700" />
 
 *Figure 12: Von Mises stress. The peak is at the drive–handle corner.*
 
@@ -205,34 +203,21 @@ TODO: One or two sentences on the mesh (tetrahedral, quadratic elements, element
 | Strength safety factor, handle | 2.6 | about 2.5 |
 | Strength safety factor, using peak von Mises | n/a | about 0.77 |
 
-TODO: Discuss the results. The deflection clears 1 in in both. Why is the FEM a little higher? What is the stress concentration at the corner, why does it exceed yield locally, and how would a fillet or a wider head reduce it?
-
-### 2.6 Verification
-
-| Mesh | Nodes | Elements | Load-point deflection | Peak normal stress (Z) |
-|---|---|---|---|---|
-| Original | 3,277 | 1,113 | 1.191 in | 98.0 ksi |
-| Refined | 18,958 | 5,454 | TODO | 113.9 ksi |
-
-<img src="{{ '/assets/images/refined_mesh_stress.png' | relative_url }}" width="700" />
-
-*Figure 13: Normal stress at the drive corner on the refined mesh.*
-
-The reaction force at the support was −37.5 lbf in X (about 0 in Y and Z), which balances the applied 37.5 lbf load.
-
-TODO: One or two sentences on what the refinement shows. The deflection did not change, while the corner peak kept rising, so the peak depends on the mesh.
+It must be noted that the FEM gives a factor of safety for strength of 0.77 using the peak von Mises stress. This is less than 1, indicating that the wrench would have failed under the given conditions. In the future, a filet could be added to the connection between the drive and handle to minimize the stress concentration that occurred at the connection. A wider handle could also be used; however this was out of the scope of the assignment.
 
 ### 2.7 Weight, Cost and Environmental Factors
 
-| Factor | Ti-6Al-4V design | M42 baseline |
-|---|---|---|
-| Weight | 0.41 lb | 1.04 lb |
-| Material cost | $4.38 | $6.26 |
-| Recyclable | Yes | Yes |
-| Fresh-water corrosion resistance | Excellent | Acceptable |
-| Machinability | Poor (machining speed 38.2 sfm, from Granta) | Average |
+| Factor | Ti-6Al-4V design |
+|---|---|
+| Weight | 0.41 lb |
+| Material cost | $4.38 |
+| Recyclable | Yes |
+| Fresh-water corrosion resistance | Excellent |
+| Machinability | Poor |
 
-TODO: Short discussion. It's lighter and cheaper in material than the baseline, with excellent corrosion resistance, but harder to machine. Mention the stress corrosion cracking note from Granta.
+Ti-6Al-4V is recyclable, has excellent fresh-water corrosion resistance, and its low density (0.161 lb/in³) makes the wrench 60% lighter than the baseline. Even at $10.80/lb, the material cost ($4.38) is lower than the baseline's ($6.26).
+
+The main drawback is machinability. Granta lists a machining speed of only 38.2 sfm, so manufacturing would take longer and cost more than with steel or aluminum. Granta also notes that Ti-6Al-4V is susceptible to stress corrosion cracking in certain environments. Because a torque wrench is loaded only briefly rather than held under sustained stress and is probably used in ordinary chemical environments, I thought this was a minor concern.
 
 ---
 
