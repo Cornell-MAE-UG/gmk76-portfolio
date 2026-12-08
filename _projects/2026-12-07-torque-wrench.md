@@ -62,7 +62,7 @@ machinability rating, average
 sensitivity = 7.02e-04 in/(in-lbf)
 ```
 
-Full script: [torque_wrench__baseline.py]({{ "/assets/code/torque_wrench__baseline.py" | relative_url }})
+Full script: [torque_wrench__baseline.py]({{ "/assets/code/torque_wrench_baseline_handcalcs_FINAL.pdf" | relative_url }})
 
 ### 1.2 FEM Results
 
