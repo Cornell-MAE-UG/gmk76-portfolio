@@ -14,7 +14,7 @@ HOW TO USE THIS TEMPLATE
 -->
 
 ## Overview
-I designed a non-ratcheting 3/8 in drive indicating torque wrench rated for 600 in-lbf. The goal was to achieve at least 1 in of deflection at the rated torque, within the constaints of safety factors of 2 for strength and crack growth and 1.5 for fatigue. I used Python for hand calculations, Granta for material selection, Autodesk Fusion for CAD, and ANSYS to perform finite element analysis. I did not work with anyone.
+I designed a 3/8 in drive torque wrench rated for 600 in-lbf. The goal was to achieve at least 1 in of deflection at the rated torque, within the constaints of safety factors of 2 for strength and crack growth and 1.5 for fatigue. I used Python for hand calculations, Granta for material selection, Autodesk Fusion for CAD, and ANSYS to perform finite element analysis. I did not work with anyone.
 
 **Design requirements**
 
