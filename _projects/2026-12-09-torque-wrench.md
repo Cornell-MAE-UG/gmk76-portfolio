@@ -4,14 +4,6 @@ description: Design of a 3/8 in drive, 600 in-lbf indicating torque wrench
 technology used: [Ansys, Autodesk Fusion, Granta, Spyder]
 image: /assets/images/torque_wrench_cover.png
 ---
-  
-<!--
-HOW TO USE THIS TEMPLATE
-- Match the front matter above to the format in the example project page (some templates want only the file name in "image:").
-- Every image path below must match a file name in assets/images exactly (capitals and .png/.jpg too).
-- Replace every line that starts with "TODO" with your own writing, then delete the TODO.
-- This comment block does not show on the website. Delete it when you are done.
--->
 
 ## Overview
 I designed a 3/8 in drive torque wrench rated for 600 in-lbf. The goal was to achieve at least 1 in of deflection at the rated torque, within the constaints of safety factors of 2 for strength and crack growth and 1.5 for fatigue. I used Python for hand calculations, Granta for material selection, Autodesk Fusion for CAD, and ANSYS to perform finite element analysis. I did not work with anyone.
